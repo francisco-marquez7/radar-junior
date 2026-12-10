@@ -1,0 +1,31 @@
+# --- Variables de entorno (nunca al repositorio) ---
+.env
+*.env
+!.env.example
+
+# --- Maven ---
+target/
+!.mvn/wrapper/maven-wrapper.jar
+
+# --- IDEs ---
+.idea/
+*.iml
+.vscode/
+.settings/
+.project
+.classpath
+.factorypath
+.sts4-cache/
+
+# --- Sistema operativo ---
+.DS_Store
+Thumbs.db
+
+# --- Frontend (fase 4) ---
+node_modules/
+dist/
+.angular/
+
+# --- Playwright (fase 8) ---
+test-results/
+playwright-report/

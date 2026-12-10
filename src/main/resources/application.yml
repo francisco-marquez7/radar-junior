@@ -1,0 +1,32 @@
+# Configuración común de Radar Junior.
+# Los valores sensibles llegan por variables de entorno; los valores por
+# defecto coinciden con docker-compose.yml para que el entorno local
+# funcione sin configurar nada.
+spring:
+  application:
+    name: radar-junior
+
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/radar_junior}
+    username: ${DB_USER:radar}
+    password: ${DB_PASSWORD:radar}
+
+  jpa:
+    # El esquema lo gestiona Flyway. Hibernate solo comprueba que las
+    # entidades coinciden con las tablas y falla al arrancar si no.
+    hibernate:
+      ddl-auto: validate
+    # Evita consultas perezosas fuera de la capa de servicio.
+    open-in-view: false
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+
+  flyway:
+    locations: classpath:db/migration
+
+server:
+  error:
+    # Los errores los formatea el manejador global (ProblemDetail).
+    include-stacktrace: never
