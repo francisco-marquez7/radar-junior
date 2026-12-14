@@ -2,7 +2,7 @@
 
 Aplicación web para organizar la búsqueda de empleo tech junior. Pegas el texto de una oferta, la IA extrae sus datos y la aplicación hace seguimiento de la candidatura, muestra qué tecnologías pide el mercado y calcula tu encaje con cada oferta.
 
-> 🚧 En desarrollo · Fase 1: base del backend.
+> 🚧 En desarrollo · Fase 1 terminada: API de empresas, ofertas y catálogo de tecnologías.
 
 ## Stack
 
@@ -23,6 +23,22 @@ docker compose up -d
 Al arrancar, Flyway crea las tablas, carga el catálogo de tecnologías y, en el perfil `dev`, un usuario de prueba.
 
 Para cambiar usuario, contraseña o puerto de la base de datos, copia `.env.example` como `.env` y ajusta los valores.
+
+## API
+
+| Método | Ruta | Descripción |
+| --- | --- | --- |
+| GET | `/api/empresas` | Lista las empresas del usuario, ordenadas por nombre |
+| GET | `/api/empresas/{id}` | Obtiene una empresa |
+| POST | `/api/empresas` | Crea una empresa (201) |
+| PUT | `/api/empresas/{id}` | Actualiza una empresa |
+| DELETE | `/api/empresas/{id}` | Borra una empresa (204) |
+| GET | `/api/ofertas` | Lista las ofertas del usuario, de la más reciente a la más antigua |
+| GET | `/api/ofertas/{id}` | Obtiene una oferta con sus tecnologías |
+| POST | `/api/ofertas` | Crea una oferta (201) |
+| PUT | `/api/ofertas/{id}` | Actualiza una oferta, sustituyendo su lista de tecnologías |
+| DELETE | `/api/ofertas/{id}` | Borra una oferta (204) |
+| GET | `/api/tecnologias` | Lista el catálogo de tecnologías, ordenado por nombre |
 
 ## Estructura de la base de datos
 

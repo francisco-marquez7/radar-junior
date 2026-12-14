@@ -15,6 +15,18 @@ API en Java 21 + Spring Boot 4 + PostgreSQL + Flyway para organizar la búsqueda
 - Hasta la fase 3 no hay login: el usuario actual se obtiene de una interfaz
   `UsuarioActual` con el método `id()`, que de momento devuelve el usuario demo.
 
+## Convenciones
+
+- Errores con `ResponseStatusException`; `spring.mvc.problemdetails.enabled` los devuelve como `ProblemDetail`. Sin `@RestControllerAdvice` salvo que haga falta.
+- Respuestas como `record` con un método estático `de(Entidad)`. Valores por defecto de la petición (p. ej., lista `null` → `List.of()`) en el constructor compacto del `record`.
+- Servicios con `@Transactional` y `readOnly` en las lecturas. Búsquedas siempre por id + `usuarioId` (recurso ajeno = 404).
+- Al actualizar no se llama a `save`: basta el dirty checking.
+- Comprobaciones de existencia con `existsBy...`, sin cargar la entidad.
+- Ids de otras tablas como `Long`, sin relaciones JPA entre agregados.
+- Tests de API: integración con MockMvc + Testcontainers, `@ActiveProfiles("dev")` y `@Transactional`.
+- En los tests de crear y actualizar, `flush()` + `clear()` del `EntityManager` y volver a leer con GET.
+- Los ids de tecnologías en los tests se buscan por nombre, nunca a mano.
+
 ## Cómo arrancar
 
 Requisitos: JDK 21 (con `JAVA_HOME` apuntando a él) y Docker Desktop en marcha.
