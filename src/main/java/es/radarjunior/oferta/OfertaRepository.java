@@ -9,4 +9,6 @@ public interface OfertaRepository extends JpaRepository<Oferta, Long> {
 	List<Oferta> findByUsuarioIdOrderByIdDesc(Long usuarioId);
 
 	Optional<Oferta> findByIdAndUsuarioId(Long id, Long usuarioId);
+
+	boolean existsByIdAndUsuarioId(Long id, Long usuarioId);
 }
