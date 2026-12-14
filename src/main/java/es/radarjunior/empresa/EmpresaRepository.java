@@ -10,6 +10,8 @@ public interface EmpresaRepository extends JpaRepository<Empresa, Long> {
 
 	Optional<Empresa> findByIdAndUsuarioId(Long id, Long usuarioId);
 
+	boolean existsByIdAndUsuarioId(Long id, Long usuarioId);
+
 	boolean existsByUsuarioIdAndNombre(Long usuarioId, String nombre);
 
 	boolean existsByUsuarioIdAndNombreAndIdNot(Long usuarioId, String nombre, Long id);

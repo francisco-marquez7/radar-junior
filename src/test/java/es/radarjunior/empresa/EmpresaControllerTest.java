@@ -9,6 +9,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 import es.radarjunior.TestcontainersConfiguration;
+import jakarta.persistence.EntityManager;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
@@ -28,6 +29,15 @@ class EmpresaControllerTest {
 
 	@Autowired
 	MockMvc mockMvc;
+
+	@Autowired
+	EntityManager entityManager;
+
+	// Fuerza la escritura en la BD y vacía la caché, para que el siguiente GET lea lo realmente guardado.
+	private void volcarYLimpiar() {
+		entityManager.flush();
+		entityManager.clear();
+	}
 
 	private static final String ACME = """
 			{"nombre": "Acme", "web": "https://acme.es", "sector": "Software", "ciudad": "Sevilla"}""";
@@ -83,6 +93,12 @@ class EmpresaControllerTest {
 				.andExpect(status().isOk())
 				.andExpect(jsonPath("$.nombre").value("Acme 2"))
 				.andExpect(jsonPath("$.ciudad").value("Madrid"));
+		volcarYLimpiar();
+		mockMvc.perform(get("/api/empresas/" + id))
+				.andExpect(status().isOk())
+				.andExpect(jsonPath("$.nombre").value("Acme 2"))
+				.andExpect(jsonPath("$.ciudad").value("Madrid"))
+				.andExpect(jsonPath("$.web").doesNotExist());
 	}
 
 	@Test
