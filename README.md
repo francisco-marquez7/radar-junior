@@ -1,5 +1,7 @@
 # Radar Junior
 
+[![CI](https://github.com/francisco-marquez7/radar-junior/actions/workflows/ci.yml/badge.svg)](https://github.com/francisco-marquez7/radar-junior/actions/workflows/ci.yml)
+
 Aplicación web para organizar la búsqueda de empleo tech junior. Pegas el texto de una oferta, la IA extrae sus datos y la aplicación hace seguimiento de la candidatura, muestra qué tecnologías pide el mercado y calcula tu encaje con cada oferta.
 
 > 🚧 En desarrollo · Fase 2 terminada: candidaturas con transiciones de estado, historial por trigger y SQL (índices y vista de mercado).
