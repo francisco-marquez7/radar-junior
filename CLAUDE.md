@@ -26,6 +26,10 @@ API en Java 21 + Spring Boot 4 + PostgreSQL + Flyway para organizar la búsqueda
 - Tests de API: integración con MockMvc + Testcontainers, `@ActiveProfiles("dev")` y `@Transactional`.
 - En los tests de crear y actualizar, `flush()` + `clear()` del `EntityManager` y volver a leer con GET.
 - Los ids de tecnologías en los tests se buscan por nombre, nunca a mano.
+- Si crear y actualizar aceptan campos distintos, cada uno tiene su propio record de petición.
+- Las entidades que solo escribe la BD (p. ej., `HistorialEstado`) llevan `@Immutable`.
+- La lógica pura (p. ej., las transiciones de estado) se prueba con tests unitarios sin Spring.
+- Los datos previos de un test que no son su objeto se crean con el repositorio, no con la API.
 
 ## Cómo arrancar
 

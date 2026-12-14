@@ -2,7 +2,7 @@
 
 Aplicación web para organizar la búsqueda de empleo tech junior. Pegas el texto de una oferta, la IA extrae sus datos y la aplicación hace seguimiento de la candidatura, muestra qué tecnologías pide el mercado y calcula tu encaje con cada oferta.
 
-> 🚧 En desarrollo · Fase 1 terminada: API de empresas, ofertas y catálogo de tecnologías.
+> 🚧 En desarrollo · Fase 2 terminada: candidaturas con transiciones de estado, historial por trigger y SQL (índices y vista de mercado).
 
 ## Stack
 
@@ -39,6 +39,14 @@ Para cambiar usuario, contraseña o puerto de la base de datos, copia `.env.exam
 | PUT | `/api/ofertas/{id}` | Actualiza una oferta, sustituyendo su lista de tecnologías |
 | DELETE | `/api/ofertas/{id}` | Borra una oferta (204) |
 | GET | `/api/tecnologias` | Lista el catálogo de tecnologías, ordenado por nombre |
+| GET | `/api/candidaturas` | Lista las candidaturas del usuario; filtro opcional `?estado=` |
+| GET | `/api/candidaturas/{id}` | Obtiene una candidatura |
+| POST | `/api/candidaturas` | Crea una candidatura para una oferta (201); estado inicial `GUARDADA` |
+| PUT | `/api/candidaturas/{id}` | Actualiza contacto, notas, próximo paso y fechas (no el estado) |
+| PATCH | `/api/candidaturas/{id}/estado` | Cambia el estado si la transición está permitida (409 si no) |
+| GET | `/api/candidaturas/{id}/historial` | Historial de cambios de estado, en orden |
+
+Documentación interactiva en http://localhost:8080/swagger-ui/index.html
 
 ## Estructura de la base de datos
 
@@ -46,6 +54,8 @@ Para cambiar usuario, contraseña o puerto de la base de datos, copia `.env.exam
 | --- | --- |
 | `V1__esquema_inicial.sql` | Usuarios, empresas, ofertas, catálogo de tecnologías y alias |
 | `V2__catalogo_tecnologias.sql` | 51 tecnologías y sus formas habituales de escribirse |
+| `V3__candidaturas.sql` | Candidaturas, historial de estados y trigger que lo rellena |
+| `V4__indices_y_vista_mercado.sql` | Índices de búsqueda y vista `v_tecnologias_mas_pedidas` |
 | `db/dev/R__usuario_demo.sql` | Usuario de desarrollo (solo perfil `dev`) |
 
 ## Decisiones técnicas
@@ -54,3 +64,6 @@ Para cambiar usuario, contraseña o puerto de la base de datos, copia `.env.exam
 - **Catálogo de tecnologías con alias:** «Spring Boot», «SpringBoot» y «spring-boot» cuentan como la misma tecnología.
 - **Una oferta solo puede apuntar a empresas de su mismo usuario**, garantizado con una clave foránea compuesta.
 - **Salarios siempre en bruto anual**, con el texto original guardado aparte.
+- **El historial de estados lo escribe un trigger de PostgreSQL**, no la aplicación.
+- **Las reglas de transición entre estados están en el enum `EstadoCandidatura`.**
+- Desarrollado con Claude Code como asistente de programación. El diseño, la revisión y las decisiones son míos.
